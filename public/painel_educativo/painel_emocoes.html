@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Comunicação com IA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+        .action-card:active {
+            transform: scale(0.95);
+            filter: brightness(0.9);
+        }
+        .action-card {
+            transition: all 0.2s ease-in-out;
+        }
+        
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 dark:bg-gray-900 flex flex-col items-center justify-center min-h-screen p-4 font-sans">
+
+    <main class="bg-white dark:bg-gray-800 p-6 sm:p-8 rounded-2xl shadow-lg w-full max-w-6xl">
+        
+        
+        <header class="text-center mb-6 sm:mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-gray-800 dark:text-white">Painel de Comunicação</h1>
+            <p class="text-gray-600 dark:text-gray-300 mt-2 text-lg">Clique em uma imagem para falar ou crie uma nova ação.</p>
+        </header>
+
+        <!-- Grade de Ações -->
+        <div id="actions-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4 sm:gap-6">
+            
+        </div>
+
+        
+        <div class="mt-8 text-center">
+            <button id="add-action-button" class="bg-fuchsia-600 hover:bg-fuchsia-700 text-white font-bold py-3 px-8 rounded-lg text-xl shadow-md transition-transform transform hover:scale-105">
+                Criar Ação ✨
+            </button>
+
+            <a href="/" class="bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg text-xl shadow-md transition-transform transform hover:scale-105 inline-block">
+                Voltar
+            </a>
+        </div>
+    </main>
+    
+    
+    <div id="add-action-modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl p-8 shadow-2xl max-w-sm w-full text-center">
+            <h2 class="text-2xl font-bold text-gray-800 dark:text-white mb-4">Criar Nova Ação</h2>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">Descreva a ação que você quer. Ex: "quero ir ao parque".</p>
+            <input id="action-input" type="text" class="w-full p-3 rounded-lg border bg-gray-50 dark:bg-gray-700 dark:border-gray-600 dark:text-white" placeholder="Digite aqui...">
+            <div id="modal-feedback" class="h-6 mt-2 text-red-500"></div>
+            <div class="flex gap-4 mt-4">
+                <button id="cancel-button" class="w-full bg-gray-300 dark:bg-gray-600 hover:bg-gray-400 dark:hover:bg-gray-500 text-gray-800 dark:text-white font-bold py-2 px-6 rounded-lg">
+                    Cancelar
+                </button>
+                <button id="create-button" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-lg flex items-center justify-center">
+                    <span id="create-button-text">Criar</span>
+                    <div id="loader" class="loader hidden"></div>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const initialActions = [
+                { displayText: 'Quero comer', speechText: 'Quero comer', icon: 'fa-utensils', color: 'bg-green-500' },
+                { displayText: 'Estou com sede', speechText: 'Estou com sede', icon: 'fa-glass-water', color: 'bg-blue-500' },
+                { displayText: 'Quero dormir', speechText: 'Quero dormir', icon: 'fa-bed', color: 'bg-indigo-500' },
+                { displayText: 'Ir ao banheiro', speechText: 'Preciso ir ao banheiro', icon: 'fa-restroom', color: 'bg-yellow-500' },
+                { displayText: 'Quero brincar', speechText: 'Quero brincar', icon: 'fa-gamepad', color: 'bg-purple-500' },
+                { displayText: 'Quero um abraço', speechText: 'Quero um abraço', icon: 'fa-hand-holding-heart', color: 'bg-pink-500' },
+                { displayText: 'Não me sinto bem', speechText: 'Não me sinto bem', icon: 'fa-face-frown', color: 'bg-orange-500' },
+                { displayText: 'Estou feliz', speechText: 'Estou feliz', icon: 'fa-face-smile', color: 'bg-teal-500' },
+                { displayText: 'Ouvir música', speechText: 'Quero ouvir música', icon: 'fa-music', color: 'bg-red-500' },
+                { displayText: 'Sim', speechText: 'Sim', icon: 'fa-thumbs-up', color: 'bg-lime-500' },
+                { displayText: 'Não', speechText: 'Não', icon: 'fa-thumbs-down', color: 'bg-rose-500' },
+                { displayText: 'Obrigado', speechText: 'Obrigado', icon: 'fa-heart', color: 'bg-cyan-500' }
+            ];
+            
+            const actionsGrid = document.getElementById('actions-grid');
+            const colors = ['bg-green-500', 'bg-blue-500', 'bg-indigo-500', 'bg-yellow-500', 'bg-purple-500', 'bg-pink-500', 'bg-orange-500', 'bg-teal-500', 'bg-red-500', 'bg-lime-500', 'bg-rose-500', 'bg-cyan-500'];
+
+            
+
+            function speak(text) {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.lang = 'pt-BR';
+                utterance.rate = 0.9;
+                utterance.pitch = 1.1;
+                window.speechSynthesis.speak(utterance);
+            }
+
+            function createActionCard(action) {
+                const card = document.createElement('div');
+                card.className = `action-card ${action.color} text-white p-4 rounded-xl cursor-pointer flex flex-col items-center justify-center aspect-square shadow-lg hover:shadow-xl`;
+                
+                const icon = document.createElement('i');
+                icon.className = `fas ${action.icon} text-5xl sm:text-6xl mb-3`;
+
+                const name = document.createElement('span');
+                name.className = 'text-lg text-center font-bold';
+                // CORREÇÃO: Usa o texto de exibição para o visual do botão
+                name.textContent = action.displayText;
+
+                card.appendChild(icon);
+                card.appendChild(name);
+                
+                card.addEventListener('click', () => {
+                    // CORREÇÃO: Usa o texto completo para a fala
+                    speak(action.speechText);
+                });
+
+                actionsGrid.appendChild(card);
+            }
+
+            
+            async function callGemini(prompt) {
+                
+                const apiKey = "AIzaSyBp4UXaa95bPfwNJ5CNwnTRnHjA62fHsz0"; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=${apiKey}`;
+                
+                const payload = {
+                    contents: [{ role: "user", parts: [{ text: prompt }] }],
+                    generationConfig: {
+                        responseMimeType: "application/json",
+                        responseSchema: {
+                            type: "OBJECT",
+                            properties: {
+                                "text": { "type": "STRING" },
+                                "icon": { "type": "STRING" }
+                            },
+                            required: ["text", "icon"]
+                        }
+                    }
+                };
+
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    if (!response.ok) {
+                       const errorBody = await response.text();
+                       console.error("Erro da API:", response.status, errorBody);
+                       throw new Error(`Erro na API: ${response.statusText}`);
+                    }
+
+                    const result = await response.json();
+                    
+                    if (result.candidates && result.candidates[0].content && result.candidates[0].content.parts[0]) {
+                        return JSON.parse(result.candidates[0].content.parts[0].text);
+                    } else {
+                        console.error("Resposta da API inválida:", result);
+                        throw new Error("Resposta da API inválida.");
+                    }
+                } catch (error) {
+                    console.error("Erro ao chamar a API do Gemini:", error);
+                    return null;
+                }
+            }
+            
+            const modal = document.getElementById('add-action-modal');
+            const addActionButton = document.getElementById('add-action-button');
+            const cancelButton = document.getElementById('cancel-button');
+            const createButton = document.getElementById('create-button');
+            const actionInput = document.getElementById('action-input');
+            const loader = document.getElementById('loader');
+            const createButtonText = document.getElementById('create-button-text');
+            const modalFeedback = document.getElementById('modal-feedback');
+
+            addActionButton.addEventListener('click', () => modal.classList.remove('hidden'));
+            cancelButton.addEventListener('click', () => modal.classList.add('hidden'));
+            
+            createButton.addEventListener('click', async () => {
+                const userInput = actionInput.value.trim();
+                if (!userInput) {
+                    modalFeedback.textContent = "Por favor, digite uma ação.";
+                    return;
+                }
+                modalFeedback.textContent = "";
+
+                loader.classList.remove('hidden');
+                createButtonText.classList.add('hidden');
+                createButton.disabled = true;
+                actionInput.disabled = true;
+
+                const prompt = `Baseado na frase "${userInput}", gere um objeto JSON para um botão de comunicação. O objeto deve ter duas chaves: "text" (um texto curto e direto para o botão, com no máximo 3 palavras) e "icon" (o nome de um ícone do Font Awesome v6, formato "fa-nome-do-icone"). Exemplo para "quero jogar video game": {"text": "Jogar video game", "icon": "fa-gamepad"}`;
+                
+                const newActionData = await callGemini(prompt);
+
+                if (newActionData && newActionData.text && newActionData.icon) {
+                    const randomColor = colors[Math.floor(Math.random() * colors.length)];
+                    // CORREÇÃO: Passa o texto da IA para exibição e o texto do usuário para a fala
+                    createActionCard({
+                        displayText: newActionData.text,
+                        speechText: userInput,
+                        icon: newActionData.icon,
+                        color: randomColor
+                    });
+                    modal.classList.add('hidden');
+                    actionInput.value = '';
+                } else {
+                    modalFeedback.textContent = "Não foi possível criar a ação. Tente novamente.";
+                }
+
+                loader.classList.add('hidden');
+                createButtonText.classList.remove('hidden');
+                createButton.disabled = false;
+                actionInput.disabled = false;
+            });
+
+            // Carrega as ações iniciais
+            initialActions.forEach(createActionCard);
+        });
+    </script>
+</body>
+</html>
