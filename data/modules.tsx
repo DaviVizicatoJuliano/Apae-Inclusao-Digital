@@ -100,13 +100,22 @@ export const documentationItems = [
   ];
 
   export const comunicativepainel = [
-  { // <-- Chave de abertura do objeto
-    title: "Painel com vozes das emoções",
-    description: "Exercicio auditivo para aprender emoções",
-    icon: <Truck className="h-8 w-8" />,
-    color: "bg-gradient-to-br from-green-400 to-blue-400",
-    textColor: "text-black-600",
-    activities: "Auditivo",
-    path: "/painel_educativo/painel_emocoes.html",
-  } // <-- Chave de fechamento do objeto
+      { // <-- Chave de abertura do objeto
+        title: "Painel com vozes das emoções",
+        description: "Exercicio Visual para emoções",
+        icon: <Truck className="h-8 w-8" />,
+        color: "bg-gradient-to-br from-green-400 to-blue-400",
+        textColor: "text-black-600",
+        activities: "Auditivo",
+        path: "/painel_educativo/painel_emocoes.html",
+      }, // <-- Chave de fechamento do objeto
+      {
+        title: "Painel com Aventuras Criativas",
+        description: "Exercicio visual para criatividade",
+        icon: <Truck className="h-8 w-8" />,
+        color: "bg-gradient-to-br from-green-400 to-blue-400",
+        textColor: "text-black-600",
+        activities: "Auditivo",
+        path: "/painel_educativo/painel_historia.html",
+      }  
 ];
