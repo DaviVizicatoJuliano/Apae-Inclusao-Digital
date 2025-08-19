@@ -8,7 +8,8 @@ import {
     Shirt,
     Brush,
     Guitar,
-    Truck
+    Truck,
+    Book
   } from "lucide-react";
 
 export const documentationItems = [
@@ -103,7 +104,7 @@ export const documentationItems = [
       { // <-- Chave de abertura do objeto
         title: "Painel com vozes das emoções",
         description: "Exercicio Visual para emoções",
-        icon: <Truck className="h-8 w-8" />,
+        icon: <Heart className="h-8 w-8" />,
         color: "bg-gradient-to-br from-green-400 to-blue-400",
         textColor: "text-black-600",
         activities: "Auditivo",
@@ -112,7 +113,7 @@ export const documentationItems = [
       {
         title: "Painel com Aventuras Criativas",
         description: "Exercicio visual para criatividade",
-        icon: <Truck className="h-8 w-8" />,
+        icon: <Book className="h-8 w-8" />,
         color: "bg-gradient-to-br from-green-400 to-blue-400",
         textColor: "text-black-600",
         activities: "Auditivo",
