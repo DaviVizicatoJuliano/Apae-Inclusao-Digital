@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Ferramentas de Desenho e Pintura no Canva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-blue-400 to-cyan-400 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-6">Dominando as Ferramentas de Desenho e Pintura no Canva</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Libere sua criatividade com as ferramentas de desenho e pintura do Canva.</p>
+
+        <div id="tutorial-content"></div>
+
+        <div class="flex justify-between mt-8">
+            <button id="prev-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Anterior</button>
+            <button id="next-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Próximo</button>
+            <button id="finish-tutorial" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Finalizar Tutorial</button>
+        </div>
+        <div class="mt-8 text-center text-gray-600">
+            <p>Não deixe de conferir:</p>
+            <a href="canva_interativo.html" class="text-blue-500 hover:underline mx-2">Atividades Interativas</a> |
+            <a href="salvando-e-compartilhando.html" class="text-blue-500 hover:underline mx-2">Salvando e Compartilhando</a> |
+            <a href="templates-prontos.html" class="text-blue-500 hover:underline mx-2">Utilizando Templates Prontos</a>
+        </div>
+    </div>
+
+    <script>
+        const tutorialContent = document.getElementById('tutorial-content');
+        const prevStepBtn = document.getElementById('prev-step');
+        const nextStepBtn = document.getElementById('next-step');
+        const finishTutorialBtn = document.getElementById('finish-tutorial');
+
+        let currentStep = 0;
+
+        const steps = [
+            {
+                title: "Bem-vindo às Ferramentas de Desenho!",
+                description: "<p class='text-center text-xl text-gray-700 mb-4'>Descubra como desenhar e pintar diretamente no Canva para personalizar seus materiais.</p><p class='text-center text-lg text-gray-600'>Clique em 'Próximo' para começar!</p>",
+                image: "img/desenho.webp", 
+                isWelcomeScreen: true
+            },
+            {
+                title: "Passo 1: Acessando a Ferramenta 'Desenhar'",
+                description: "No painel lateral esquerdo do seu design, procure e clique na opção 'Desenhar'. Se não a encontrar, clique em 'Mais' e procure por ela.",
+                image: "https://media.discordapp.net/attachments/911684181015281714/1402754102878015488/Sem_titulo.png?ex=68951010&is=6893be90&hm=8ed993bf105294d603f9c2d27b29633bee3a25d4cf1a821969cd3b876f3cbb61&=&format=webp&quality=lossless&width=1473&height=603"
+            },
+            {
+    		title: "Passo 2: Tipos de Pincéis e Canetas",
+    		description: "O Canva oferece diferentes tipos de pincéis (caneta, marca-texto, giz, etc.) para você escolher. Cada um tem um estilo e textura únicos. Experimente-os!",
+                image: "https://media.discordapp.net/attachments/911684181015281714/1402744196523098233/image.png?ex=689506d6&is=6893b556&hm=48bf7e1b6d572becf1628eadd2891e3050ca4888c3e62ef9d1a0f0e090938f68&=&format=webp&quality=lossless&width=990&height=678"         		
+	    },
+            {
+                title: "Passo 3: Ajustando Cores e Espessura",
+                description: "Após selecionar um pincel, ajuste a cor na paleta e a espessura da linha usando o controle deslizante. Isso permite grande flexibilidade na criação de seus traços.",
+                image: "https://media.discordapp.net/attachments/911684181015281714/1402753221323391141/Sem_titulo.png?ex=68950f3d&is=6893bdbd&hm=70a573028165e4e54cd4567ffad74164085bfd56c2d8e14b049dbd2dd164df94&=&format=webp&quality=lossless&width=1303&height=713"  
+            },
+            {
+                title: "Passo 4: Borracha e Limpar Desenhos",
+                description: "Cometeu um erro? Use a ferramenta de borracha para apagar partes do seu desenho. Para começar de novo, clique em 'Limpar Desenho' ou apague o elemento de desenho inteiro.",
+                image: "https://media.discordapp.net/attachments/911684181015281714/1402751967247335604/image.png?ex=68950e12&is=6893bc92&hm=860ddfa7c83858e79100c58604d4f79c38a6a14d59d466a6bb6342d1a347f9c0&=&format=webp&quality=lossless&width=1194&height=581"  
+            },
+            {
+                title: "Dica: Complemente com Elementos",
+                description: "Os desenhos são ótimos para personalização! Use-os para complementar outros elementos, como formas e ícones. Para mais ideias de como integrar, veja nosso tutorial sobre <a href='canva_interativo.html' class='text-blue-600 hover:underline'>Atividades Interativas</a>.",
+                image: "https://media.discordapp.net/attachments/911684181015281714/1402758634584412222/Sem_titulo.png?ex=68951448&is=6893c2c8&hm=b3d3cfeeeed9d3861232152dea62a7e8b346250f07f5445c2b6ca38bb7e1e0e7&=&format=webp&quality=lossless&width=1610&height=713"
+            }
+        ];
+
+        function renderStep() {
+            const step = steps[currentStep];
+            if (step.isWelcomeScreen) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-96 object-fill rounded-lg mb-6 shadow-md mx-auto">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            } else {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-80 object-cover rounded-lg mb-6 shadow-md">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }
+            prevStepBtn.classList.toggle('hidden', currentStep === 0);
+            nextStepBtn.classList.toggle('hidden', currentStep === steps.length - 1);
+            finishTutorialBtn.classList.toggle('hidden', currentStep !== steps.length - 1);
+        }
+
+        prevStepBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        });
+
+        nextStepBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderStep();
+            }
+        });
+
+        finishTutorialBtn.addEventListener('click', () => {
+            alert('Parabéns! Você dominou as ferramentas de desenho no Canva!');
+        });
+
+        renderStep();
+    </script>
+</body>
+</html>

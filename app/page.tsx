@@ -104,8 +104,10 @@ export default function APAEHomePage() {
                 </CardHeader>
                 <CardContent className="p-6">
                   <CardDescription className="text-gray-600 text-center mb-4">{item.description}</CardDescription>
-                  <Button className={`w-full ${item.textColor} border-current`} variant="outline">
-                    Ver Tutorial
+                  <Button asChild className={`w-full ${item.textColor} border-current`} variant="outline">
+                    <Link href={item.path}>
+                      Ver Tutorial
+                    </Link>
                   </Button>
                 </CardContent>
               </Card>

@@ -19,6 +19,7 @@ export const documentationItems = [
       icon: <Palette className="h-8 w-8" />,
       color: "bg-gradient-to-br from-purple-400 to-pink-400",
       textColor: "text-purple-600",
+      path: "tutoriais/canva_interativo.html",
     },
     {
       title: "Ferramentas de Desenho",
@@ -26,6 +27,7 @@ export const documentationItems = [
       icon: <FileText className="h-8 w-8" />,
       color: "bg-gradient-to-br from-blue-400 to-cyan-400",
       textColor: "text-blue-600",
+      path:"tutoriais/ferramentas-desenho.html",
     },
     {
       title: "Salvando e Compartilhando",
@@ -33,6 +35,7 @@ export const documentationItems = [
       icon: <Heart className="h-8 w-8" />,
       color: "bg-gradient-to-br from-green-400 to-emerald-400",
       textColor: "text-green-600",
+      path:"tutoriais/salvando-e-compartilhando.html",
     },
     {
       title: "Templates Prontos",
@@ -40,6 +43,7 @@ export const documentationItems = [
       icon: <Star className="h-8 w-8" />,
       color: "bg-gradient-to-br from-yellow-400 to-orange-400",
       textColor: "text-yellow-600",
+      path:"tutoriais/templates-prontos.html",
     },
   ];
 

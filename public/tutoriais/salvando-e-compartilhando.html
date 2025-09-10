@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Salvando e Compartilhando no Canva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-green-400 to-emerald-400 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-6">Salvando e Compartilhando seus Projetos no Canva</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Aprenda a exportar seus designs e compartilhá-los com sua comunidade educacional.</p>
+
+        <div id="tutorial-content"></div>
+
+        <div class="flex justify-between mt-8">
+            <button id="prev-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Anterior</button>
+            <button id="next-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Próximo</button>
+            <button id="finish-tutorial" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Finalizar Tutorial</button>
+        </div>
+        <div class="mt-8 text-center text-gray-600">
+            <p>Complemente seu aprendizado:</p>
+            <a href="canva_interativo.html" class="text-blue-500 hover:underline mx-2">Atividades Interativas</a> |
+            <a href="ferramentas-desenho.html" class="text-blue-500 hover:underline mx-2">Ferramentas de Desenho</a> |
+            <a href="templates-prontos.html" class="text-blue-500 hover:underline mx-2">Utilizando Templates Prontos</a>
+        </div>
+    </div>
+
+    <script>
+        const tutorialContent = document.getElementById('tutorial-content');
+        const prevStepBtn = document.getElementById('prev-step');
+        const nextStepBtn = document.getElementById('next-step');
+        const finishTutorialBtn = document.getElementById('finish-tutorial');
+
+        let currentStep = 0;
+
+        const steps = [
+            {
+                title: "Bem-vindo ao Tutorial de Salvar e Compartilhar!",
+                description: "<p class='text-center text-xl text-gray-700 mb-4'>Garanta que seus projetos sejam salvos corretamente e saiba as melhores formas de compartilhá-los.</p><p class='text-center text-lg text-gray-600'>Clique em 'Próximo' para começar!</p>",
+                image: "img/compartilhar.png",
+                isWelcomeScreen: true
+            },
+            {
+                title: "Passo 1: Salvamento Automático e Manual",
+                description: "O Canva salva automaticamente seu trabalho na nuvem. Você pode verificar o status do salvamento no topo da tela. Para salvar uma versão específica, vá em 'Arquivo' > 'Salvar em pasta' ou 'Fazer uma cópia'.",
+                image: "img/salvando.png"  
+            },
+            {
+                title: "Passo 2: Baixando seu Design (Opções de Formato)",
+                description: "Clique no botão 'Compartilhar' no canto superior direito e selecione 'Baixar'. Escolha o formato ideal: <br><br><strong>PDF Padrão:</strong> Para documentos com links clicáveis. <br><strong>PNG/JPG:</strong> Para imagens estáticas. <br><strong>MP4/GIF:</strong> Para designs com animações. <br><strong>PDF para Impressão:</strong> Alta qualidade para impressão.",
+                video:"videos/baixar.mp4"  
+            },
+            {
+                title: "Passo 3: Compartilhando o Link do Design",
+                description: "No menu 'Compartilhar', você pode gerar um link de visualização ('Somente visualização'), um link de edição ('Pode editar') ou um link de modelo ('Link do modelo'). O link de modelo é ótimo para compartilhar atividades editáveis com outros educadores sem alterar seu original mas lembre-se que essa função está disponível apenas na versão pro.",
+                video:"videos/link.mp4"  
+            },
+            {
+                title: "Passo 4: Compartilhando em Redes Sociais e e-mail",
+                description: "O Canva permite o compartilhamento direto para diversas redes sociais, Google Drive, ou por e-mail, facilitando a distribuição dos seus materiais.",
+                video:"videos/redes-sociais.mp4"  
+            },
+            {
+                title: "Dica: Mantenha a Interatividade",
+                description: "Se sua atividade possui links ou animações, certifique-se de baixar como PDF Padrão (para links) ou MP4 (para animações) ou compartilhar como link de apresentação/visualização. Para mais detalhes sobre como criar essa interatividade, veja nosso tutorial sobre <a href='canva_interativo.html' class='text-blue-600 hover:underline'>Atividades Interativas no Canva</a>.",
+                video:"videos/dica.mp4"
+            }
+        ];
+
+        function renderStep() {
+            const step = steps[currentStep];
+            if (step.isWelcomeScreen) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-96 object-fill rounded-lg mb-6 shadow-md mx-auto">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }  else if (step.video) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <video controls  muted class="w-full rounded-lg mb-6 shadow-md">
+                    <source src="${step.video}" type="video/mp4">
+                    </video>
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }   
+            else {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-80 object-fill rounded-lg mb-6 shadow-md">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }
+            prevStepBtn.classList.toggle('hidden', currentStep === 0);
+            nextStepBtn.classList.toggle('hidden', currentStep === steps.length - 1);
+            finishTutorialBtn.classList.toggle('hidden', currentStep !== steps.length - 1);
+        }
+
+        prevStepBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        });
+
+        nextStepBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderStep();
+            }
+        });
+
+        finishTutorialBtn.addEventListener('click', () => {
+            alert('Parabéns! Você já sabe salvar e compartilhar seus designs no Canva!');
+        });
+
+        renderStep();
+    </script>
+</body>
+</html>

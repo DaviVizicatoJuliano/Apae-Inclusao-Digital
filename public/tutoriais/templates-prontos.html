@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Utilizando Templates Prontos no Canva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-yellow-400 to-orange-400  flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-6">Acelerando a Criação: Templates Prontos no Canva</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Descubra como os templates do Canva podem otimizar seu tempo na criação de atividades educacionais.</p>
+
+        <div id="tutorial-content"></div>
+
+        <div class="flex justify-between mt-8">
+            <button id="prev-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Anterior</button>
+            <button id="next-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Próximo</button>
+            <button id="finish-tutorial" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Finalizar Tutorial</button>
+        </div>
+        <div class="mt-8 text-center text-gray-600">
+            <p>Aprofunde-se no Canva:</p>
+            <a href="canva_interativo.html" class="text-blue-500 hover:underline mx-2">Atividades Interativas</a> |
+            <a href="ferramentas-desenho.html" class="text-blue-500 hover:underline mx-2">Ferramentas de Desenho</a> |
+            <a href="salvando-e-compartilhando.html" class="text-blue-500 hover:underline mx-2">Salvando e Compartilhando</a>
+        </div>
+    </div>
+
+    <script>
+        const tutorialContent = document.getElementById('tutorial-content');
+        const prevStepBtn = document.getElementById('prev-step');
+        const nextStepBtn = document.getElementById('next-step');
+        const finishTutorialBtn = document.getElementById('finish-tutorial');
+
+        let currentStep = 0;
+
+        const steps = [
+            {
+                title: "Bem-vindo aos Templates Prontos do Canva!",
+                description: "<p class='text-center text-xl text-gray-700 mb-4'>Descubra como usar os templates do Canva para criar designs incríveis em minutos!</p><p class='text-center text-lg text-gray-600'>Clique em 'Próximo' para começar!</p>",
+                image: "img/template.png", 
+                isWelcomeScreen: true
+            },
+            {
+                title: "Passo 1: Navegando pela Biblioteca de Templates",
+                description: "Na página inicial do Canva ou ao criar um novo design, explore a vasta biblioteca de templates. Use a barra de pesquisa para encontrar templates por categoria (ex: 'apresentação educacional', 'infográfico', 'atividades educação infantil').",
+                video:"videos/biblioteca.mp4"
+            },
+            {
+                title: "Passo 2: Escolhendo e Personalizando um Template",
+                description: "Selecione o template que mais se adapta à sua necessidade. Clique nele para abrir no editor. Agora, você pode personalizar todo o conteúdo: textos, imagens, cores, fontes e elementos. Lembre-se que existem templates que podem ser acessados apenas com o Canva Pro.",
+                video:"videos/personalizando.mp4" 
+            },
+            {
+                title: "Passo 3: Usando Páginas do Template ou Combinando",
+                description: "Muitos templates vêm com múltiplas páginas. Você pode usar as páginas pré-existentes, duplicá-las, ou até mesmo combinar páginas de diferentes templates no mesmo projeto. Isso acelera muito a criação!",
+                video:"videos/paginas.mp4"  
+            },
+            {
+                title: "Dica: Para um Toque Extra",
+                description: "Depois de personalizar seu template, considere adicionar interatividade com links ou animações. Consulte nosso tutorial de <a href='canva_interativo.html' class='text-blue-600 hover:underline'>Atividades Interativas no Canva</a> para elevar o nível do seu design!",
+                video:"videos/dica-extra.mp4" 
+            }
+        ];
+
+        function renderStep() {
+            const step = steps[currentStep];
+            if (step.isWelcomeScreen) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-96 object-fill rounded-lg mb-6 shadow-md mx-auto">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            } else if (step.video) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <video controls muted class="w-full rounded-lg mb-6 shadow-md">
+                    <source src="${step.video}" type="video/mp4">
+                    </video>
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }    
+            else {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-80 object-fill rounded-lg mb-6 shadow-md">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }
+            prevStepBtn.classList.toggle('hidden', currentStep === 0);
+            nextStepBtn.classList.toggle('hidden', currentStep === steps.length - 1);
+            finishTutorialBtn.classList.toggle('hidden', currentStep !== steps.length - 1);
+        }
+
+        prevStepBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        });
+
+        nextStepBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderStep();
+            }
+        });
+
+        finishTutorialBtn.addEventListener('click', () => {
+            alert('Parabéns! Você já sabe como utilizar os templates do Canva para criar rapidamente!');
+        });
+
+        renderStep();
+    </script>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial: Atividades Interativas no Canva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gradient-to-br from-purple-400 to-pink-400 flex items-center justify-center min-h-screen p-4">
+    <div class="bg-white p-8 rounded-lg shadow-xl max-w-4xl w-full">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-6">Criando Atividades Visuais Interativas no Canva</h1>
+        <p class="text-center text-lg text-gray-600 mb-8">Aprenda a criar materiais educacionais dinâmicos e envolventes usando o Canva.</p>
+
+        <div id="tutorial-content"></div>
+
+        <div class="flex justify-between mt-8">
+            <button id="prev-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Anterior</button>
+            <button id="next-step" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline">Próximo</button>
+            <button id="finish-tutorial" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg focus:outline-none focus:shadow-outline hidden">Finalizar Tutorial</button>
+        </div>
+        <div class="mt-8 text-center text-gray-600">
+            <p>Veja também nossos outros tutoriais:</p>
+            <a href="ferramentas-desenho.html" class="text-blue-500 hover:underline mx-2">Ferramentas de Desenho</a> |
+            <a href="salvando-e-compartilhando.html" class="text-blue-500 hover:underline mx-2">Salvando e Compartilhando</a> |
+            <a href="templates-prontos.html" class="text-blue-500 hover:underline mx-2">Utilizando Templates Prontos</a>
+        </div>
+    </div>
+
+    <script>
+        const tutorialContent = document.getElementById('tutorial-content');
+        const prevStepBtn = document.getElementById('prev-step');
+        const nextStepBtn = document.getElementById('next-step');
+        const finishTutorialBtn = document.getElementById('finish-tutorial');
+
+        let currentStep = 0;
+
+        const steps = [
+            {
+                title: "Bem-vindo ao Tutorial de Atividades no Canva!",
+                description: "<p class='text-center text-xl text-gray-700 mb-4'>Explore o poder do Canva para criar materiais educacionais dinâmicos e interativos.</p><p class='text-center text-lg text-gray-600'>Clique em 'Próximo' para começar sua jornada criativa!</p>",
+                image: "img/canva.webp",
+                isWelcomeScreen: true
+            },
+            {
+                title: "Passo 1: Acessando o Canva",
+                description: "Primeiramente, acesse o site do <a href='https://www.canva.com' target='_blank' class='text-blue-600 hover:underline'>Canva</a> e faça login na sua conta. Se você não tem uma, pode criar uma gratuitamente.",
+                image: "img/tela-inicial.png", 
+            },
+            {
+                title: "Passo 2: Iniciando um Novo Design",
+                description: "Após o login, clique em 'Criar um design' ou selecione um formato como 'Apresentação' ou 'Documento A4' para começar. Para atividades interativas, um design em branco é um ótimo ponto de partida.",
+                image: "img/criar-design.png",
+            },
+            {
+                title: "Passo 3: Inserindo Elementos Clicáveis", 
+                description: "Adicione textos, imagens, formas ou ícones. Para torná-los interativos, selecione o elemento e clique no ícone de 'link' na barra de ferramentas superior. Você pode linkar para outras páginas do design ou URLs externas.",
+                video:"videos/atividade.mp4"
+            },
+            {
+                 title: "Passo 4: Adicionando Elementos Interativos do Canva", 
+                description: "Explore a seção 'Elementos' para adesivos animados, vídeos curtos e gráficos interativos que podem enriquecer sua atividade. Embora não sejam 'clicáveis' diretamente para novas ações, eles aumentam o engajamento visual.",
+                video:"videos/videos.mp4"
+                 
+            },
+            {   title: "Passo 5: Criando Hotspots Simples", 
+                description: "Simule hotspots: sobreponha um texto ou imagem invisível (transparência 0%) sobre uma área e adicione um link a ele. Ao clicar, o aluno será direcionado para o conteúdo relacionado. Lembre-se que essa funcionalidade depende do formato de exportação.",
+                video:"videos/hotspot.mp4"
+            },
+            {
+                title: "Passo 6: Animações e Transições de Página",
+                description: "Para dar vida à sua atividade, use 'Animar' para elementos individuais ou 'Transições' entre páginas. Isso guia o olhar do aluno e torna a experiência mais dinâmica. Essas funcionalidades são melhor aproveitadas ao compartilhar como apresentação ou vídeo.",
+                video:"videos/animados.mp4"
+            },
+            {
+                title: "Próximos Passos: Salvando e Compartilhando",
+                description: "Agora que sua atividade interativa está pronta, é fundamental saber como salvá-la e compartilhá-la corretamente para que a interatividade funcione. Vá para o nosso tutorial sobre <a href='salvando-e-compartilhando.html' class='text-blue-600 hover:underline'>Salvando e Compartilhando no Canva</a> para aprender mais.",
+                image: "img/compartilhar.png"
+            }
+        ];
+
+      
+        function renderStep() {
+            const step = steps[currentStep];
+            if (step.isWelcomeScreen) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-4xl font-bold text-center text-gray-800 mb-6">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-96 object-fill  rounded-lg mb-6 shadow-md mx-auto">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            } else if (step.video) {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <video controls  muted class="w-full rounded-lg mb-6 shadow-md">
+                    <source src="${step.video}" type="video/mp4">
+                    </video>
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            } 
+            else {
+                tutorialContent.innerHTML = `
+                    <h2 class="text-3xl font-semibold text-gray-700 mb-4">${step.title}</h2>
+                    <img src="${step.image}" alt="${step.title}" class="w-full h-96 object-fill rounded-lg mb-6 shadow-md">
+                    <p class="text-lg text-gray-700 leading-relaxed">${step.description}</p>
+                `;
+            }
+            prevStepBtn.classList.toggle('hidden', currentStep === 0);
+            nextStepBtn.classList.toggle('hidden', currentStep === steps.length - 1);
+            finishTutorialBtn.classList.toggle('hidden', currentStep !== steps.length - 1);
+        }
+
+        prevStepBtn.addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                renderStep();
+            }
+        });
+
+        nextStepBtn.addEventListener('click', () => {
+            if (currentStep < steps.length - 1) {
+                currentStep++;
+                renderStep();
+            }
+        });
+
+        finishTutorialBtn.addEventListener('click', () => {
+            alert('Parabéns! Você concluiu o tutorial sobre como criar atividades interativas no Canva. Agora é a sua vez de criar!');
+        });
+
+        renderStep();
+    </script>
+</body>
+</html>
